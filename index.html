@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FPRW Stocktaking Inventory Matrix</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f3f4f6;color:#1f2937;padding:20px}
+.c{max-width:1200px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:24px}
+h1{font-size:20px;color:#1e3a5f;margin-bottom:4px}
+.sub{font-size:13px;color:#6b7280;margin-bottom:20px}
+.sr{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.sc{border-radius:8px;padding:12px 18px;min-width:80px;text-align:center;color:#fff}
+.sc .n{font-size:24px;font-weight:700}.sc .l{font-size:11px;opacity:.9}
+.fr{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fc{border:2px solid;border-radius:6px;padding:6px 14px;text-align:center}
+.fc .n{font-size:18px;font-weight:700}.fc .l{font-size:11px;color:#4b5563}
+.fl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:13px}
+.fl label{font-weight:600}
+.fl select{padding:5px 10px;border-radius:5px;border:1px solid #d1d5db;font-size:13px}
+.cnt{margin-left:auto;color:#6b7280;font-size:12px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead tr{background:#1e3a5f;color:#fff}
+th{padding:9px 7px;text-align:left;font-weight:600;white-space:nowrap;position:sticky;top:0}
+tbody tr{border-bottom:1px solid #e5e7eb;cursor:pointer;transition:background .15s}
+tbody tr:nth-child(even){background:#f9fafb}
+tbody tr:hover{background:#eef2ff}
+td{padding:7px}
+.b{display:inline-block;color:#fff;padding:2px 8px;border-radius:3px;font-size:10px;margin:1px 2px;white-space:nowrap}
+.cb{padding:3px 10px;border-radius:4px;font-size:11px;color:#fff;font-weight:500}
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.dc{background:#fff;border-radius:12px;max-width:800px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative}
+.dc h2{font-size:17px;line-height:1.3;margin-bottom:4px}
+.dc .s{font-size:13px;color:#4b5563;margin-bottom:16px}
+.dr{display:flex;border-bottom:1px solid #f0f0f0;padding:7px 0;font-size:13px;gap:10px}
+.dr .dl{min-width:200px;font-weight:600;color:#374151;flex-shrink:0}
+.dr .dv{color:#4b5563}
+.rb{margin-top:14px;padding:12px;background:#eef2ff;border-radius:6px;font-size:13px}
+.lo{display:inline-block;margin-top:10px;font-size:12px;color:#2563eb;text-decoration:none}
+.lo:hover{text-decoration:underline}
+.xb{position:absolute;top:14px;right:18px;background:none;border:1px solid #d1d5db;border-radius:6px;padding:5px 14px;cursor:pointer;font-size:13px}
+.xb:hover{background:#f3f4f6}
+.tb{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.mn{margin-top:18px;padding:12px;background:#fef3c7;border-radius:8px;font-size:12px;color:#92400e}
+.pb{background:#1e3a5f;color:#fff;border:none;border-radius:6px;padding:7px 16px;cursor:pointer;font-size:12px;margin-left:auto}
+.pb:hover{background:#2d4a6f}
+@media print{.fl,.pb,.xb{display:none!important}body{padding:0}.c{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="c" id="app"></div>
+<script>
+var D=[
+{id:"FPRW-001",t:"ILO Industrial Relations Global Toolkit",tp:"Toolkit / Manual",y:2014,src:"ILO DIALOGUE / ITCILO",lk:"https://www.itcilo.org/courses/industrial-relations-toolkit",fp:"FOA/CB",lr:"Social dialogue; Collective bargaining; Grievance handling; Workplace cooperation",gi:"Limited",oh:"Limited",au:"ILO officials; Constituents; Trainers",ea:"High",us:"Medium",ad:"Minor",cx:"Needs Thai rubber sector examples; translation required",la:"English; French; Spanish",dd:"Limited",de:"N/A",cl:"Adapt",rl:"Both",ga:"Limited gender/inclusion mainstreaming; no OSH integration; no sector-specific modules",ge:"Not substantively addressed",ic:"Not substantively addressed",cs:"Implicit",ac:"Open",li:"Open",ay:"Interactive training modules; adult learning design",nt:"Core resource for labour relations training. Covers grievance handling, collective bargaining, and workplace cooperation. Modular design allows flexible adaptation."},
+{id:"FPRW-002",t:"Combating Forced Labour: A Handbook for Employers and Business (3rd ed.)",tp:"Toolkit / Manual",y:2025,src:"ILO / IOE",lk:"https://www.ilo.org/publications/combating-forced-labour-handbook-employers-and-business-1",fp:"Forced Labour",lr:"Grievance handling; Workplace cooperation",gi:"Partial",oh:"Partial",au:"Employers; EBMOs; HR; Compliance; Procurement",ea:"High",us:"High",ad:"Minor",cx:"Relevant across sectors incl. agriculture/rubber; add Thai legal context",la:"English",dd:"Strong",de:"Risk identification; Prevention; Mitigation; Remediation; Monitoring",cl:"Adapt",rl:"Both",ga:"Limited Thai-specific legal references; could strengthen gender-specific forced labour risks",ge:"Partial coverage of women's vulnerability",ic:"Migrant workers; Vulnerable workers",cs:"Explicit",ac:"Open",li:"Open",ay:"Templates, checklists, matrices; structured HRDD steps",nt:"Most current ILO tool on forced labour for business. Based on 11 ILO indicators. Step-by-step HRDD guidance. Essential for toolkit."},
+{id:"FPRW-003",t:"ILO-IOE Child Labour Guidance Tool for Business",tp:"Guideline",y:2015,src:"ILO IPEC / IOE",lk:"https://www.ilo.org/media/109996/download",fp:"Child Labour",lr:"N/A",gi:"Partial",oh:"Partial",au:"Employers; EBMOs; HR; Compliance",ea:"High",us:"Medium",ad:"Minor",cx:"Align with Thai child labour laws; rubber sector risk profile",la:"English",dd:"Strong",de:"Risk identification; Prevention; Mitigation; Remediation; Monitoring",cl:"Adapt",rl:"1.1.2",ga:"Not sector-specific; limited supply chain guidance for agriculture",ge:"Partial – gender dimensions in child labour",ic:"Children; Vulnerable communities",cs:"Explicit",ac:"Open",li:"Open",ay:"Structured guidance with practical steps (C.1–C.7)",nt:"Aligns company practices with UNGPs and ILO C.138/C.182."},
+{id:"FPRW-004",t:"Supplier Guidance on Preventing, Identifying and Addressing Child Labour",tp:"Guideline",y:2020,src:"ILO IPEC",lk:"https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@ed_norm/@ipec/documents/publication/wcms_792211.pdf",fp:"Child Labour",lr:"N/A",gi:"Partial",oh:"Strong",au:"Employers; Supervisors; HR",ea:"High",us:"High",ad:"Minor",cx:"Developed for garment sector but adaptable to rubber; add Thai legal requirements",la:"English",dd:"Strong",de:"Risk identification; Prevention; Remediation; Monitoring",cl:"Adapt",rl:"1.1.2",ga:"Garment-sector oriented; needs rubber sector contextualisation",ge:"Non-discriminatory recruitment emphasized",ic:"Young workers; Vulnerable groups",cs:"Explicit",ac:"Open",li:"Open",ay:"Checklists, risk assessment templates, notification forms; plain language",nt:"Highly practical supplier-level tool. Age verification, young worker protections, hazardous work risk assessment, remediation."},
+{id:"FPRW-005",t:"Violence and Harassment at Work: A Practical Guide for Employers",tp:"Guideline",y:2022,src:"ILO ACT/EMP",lk:"https://www.ilo.org/publications/violence-and-harassment-work-practical-guide-employers",fp:"OSH",lr:"Social dialogue; Grievance handling",gi:"Strong",oh:"Strong",au:"Employers; HR; OSH personnel",ea:"High",us:"High",ad:"Minor",cx:"Add Thai legal framework on harassment; rubber sector risk examples",la:"English; French; Spanish",dd:"Partial",de:"Risk identification; Prevention; Mitigation",cl:"Adapt",rl:"Both",ga:"Not sector-specific; limited psychosocial risk assessment tools for agriculture/rubber",ge:"Gender-based violence; Sexual harassment prevention; Policy development",ic:"Migrant workers; Workers in vulnerable situations",cs:"Explicit",ac:"Open",li:"Open",ay:"Enterprise-level policy templates; risk management examples; good practices",nt:"Key resource aligned with C190 and R206."},
+{id:"FPRW-006",t:"Promoting Equity: Gender-Neutral Job Evaluation for Equal Pay – Step-by-Step Guide",tp:"Guideline",y:2009,src:"ILO DECLARATION",lk:"https://www.ilo.org/publications/promoting-equity-gender-neutral-job-evaluation-equal-pay-step-step-guide",fp:"Non-discrimination",lr:"Collective bargaining",gi:"Strong",oh:"Limited",au:"Employers; EBMOs; HR; Gender specialists",ea:"Medium",us:"Low",ad:"Substantial",cx:"Technical methodology; needs significant simplification for Thai SMEs",la:"English; French; Spanish; Arabic",dd:"Limited",de:"N/A",cl:"Reference only",rl:"1.1.2",ga:"Highly technical; limited SME applicability",ge:"Equal pay; Gender-neutral evaluation; Eliminating pay discrimination",ic:"Limited",cs:"Implicit",ac:"Open",li:"Open",ay:"Technical guide with methodology; requires expertise",nt:"Foundational ILO tool on equal pay (C.100). Too technical for direct SME use."},
+{id:"FPRW-007",t:"Equal Pay: An Introductory Guide",tp:"Guideline",y:2013,src:"ILO WORKQUALITY",lk:"https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@dgreports/@dcomm/@publ/documents/publication/wcms_216695.pdf",fp:"Non-discrimination",lr:"Collective bargaining",gi:"Strong",oh:"Limited",au:"Employers; Workers; Policy makers",ea:"Medium",us:"Medium",ad:"Minor",cx:"Add Thai equal pay legal context; simplify for workplace-level use",la:"English; Arabic",dd:"Limited",de:"N/A",cl:"Adapt",rl:"1.1.2",ga:"More accessible than FPRW-006 but still policy-oriented",ge:"Equal pay; Gender pay gap analysis; Work of equal value",ic:"Migrant workers included in scope",cs:"Implicit",ac:"Open",li:"Open",ay:"Accessible introductory text with examples",nt:"Companion to FPRW-006. More accessible overview of equal pay under C.100."},
+{id:"FPRW-008",t:"Empowering Women at Work: Company Policies and Practices for Gender Equality",tp:"Guideline",y:2020,src:"ILO MULTI / UN Women",lk:"https://www.ilo.org/publications/company-policies-and-practices-gender-equality",fp:"Non-discrimination",lr:"Social dialogue",gi:"Strong",oh:"Partial",au:"Employers; EBMOs; HR",ea:"High",us:"Medium",ad:"Minor",cx:"Good practice examples from G7; needs Thai contextualisation",la:"English",dd:"Partial",de:"Prevention; Monitoring",cl:"Adapt",rl:"Both",ga:"G7-focused; limited developing country/agricultural sector coverage",ge:"Equal pay; Violence prevention; Work-life balance; Women in leadership",ic:"Limited",cs:"Explicit",ac:"Open",li:"Open",ay:"Case studies; company practice examples; policy guidance",nt:"Five key areas: equal pay, violence prevention, work-life balance, women in leadership, future of work."},
+{id:"FPRW-009",t:"Guidelines on OSH Management Systems (ILO-OSH 2001)",tp:"Guideline",y:2001,src:"ILO SAFEWORK",lk:"https://www.ilo.org/publications/guidelines-occupational-safety-and-health-management-systems-ilo-osh-2001",fp:"OSH",lr:"Workplace cooperation; Social dialogue",gi:"Limited",oh:"Strong",au:"Employers; OSH personnel; Workers; National institutions",ea:"High",us:"Medium",ad:"Substantial",cx:"Needs simplification for SMEs; rubber sector hazard profiles",la:"English; French; Spanish",dd:"Partial",de:"Risk identification; Prevention; Monitoring",cl:"Reference only",rl:"1.1.2",ga:"Generic framework; no sector-specific guidance; pre-dates C190",ge:"Not addressed",ic:"Not addressed",cs:"Implicit",ac:"Open",li:"Open",ay:"Technical guidelines; OSHMS framework (Plan-Do-Check-Act)",nt:"International reference standard for OSH management systems."},
+{id:"FPRW-010",t:"Work Improvement in Small Enterprises (WISE) – Global Training Package",tp:"Training Module",y:2011,src:"ILO TRAVAIL",lk:"https://www.ilo.org/publications/work-improvement-small-enterprises-wise",fp:"OSH",lr:"Workplace cooperation",gi:"Partial",oh:"Strong",au:"Employers; Workers; SMEs; Trainers",ea:"High",us:"High",ad:"Minor",cx:"Highly adaptable; needs rubber sector-specific checklists",la:"English; Multiple (20+)",dd:"Limited",de:"Risk identification; Prevention",cl:"Adapt",rl:"Both",ga:"Limited FPRW integration beyond OSH",ge:"Partial – employer-employee cooperation includes gender",ic:"SME-focused by design",cs:"Implicit",ac:"Open",li:"Open",ay:"Highly participatory; action checklists; visual aids; photo-based",nt:"Proven ILO participatory methodology for SMEs. 33-item action checklist. Tested in 20+ countries."},
+{id:"FPRW-011",t:"Training Package on Workplace Risk Assessment and Management for SMEs",tp:"Training Module",y:2013,src:"ILO SAFEWORK",lk:"https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@ed_protect/@protrav/@safework/documents/instructionalmaterial/wcms_215344.pdf",fp:"OSH",lr:"Workplace cooperation",gi:"Limited",oh:"Strong",au:"Employers; Workers; SMEs; Trainers; Labour inspectors",ea:"High",us:"High",ad:"Minor",cx:"Add rubber sector hazard profiles; Thai OSH regulatory references",la:"English",dd:"Partial",de:"Risk identification; Prevention; Monitoring",cl:"Adapt",rl:"1.1.2",ga:"Focuses on physical hazards; limited psychosocial risk coverage",ge:"Limited",ic:"SME-focused; limited vulnerability analysis",cs:"Implicit",ac:"Open",li:"Open",ay:"Three modules: self-help tool, trainer's toolkit, examples",nt:"Practical 5-step risk assessment methodology designed for SMEs."},
+{id:"FPRW-012",t:"Promoting Diversity and Inclusion through Workplace Adjustments: A Practical Guide",tp:"Guideline",y:2016,src:"ILO GEDI",lk:"https://www.ilo.org/resource/news/ilo-releases-new-guide-promote-diversity-and-inclusion-workplace",fp:"Non-discrimination",lr:"Social dialogue",gi:"Strong",oh:"Partial",au:"Employers; HR; Workers",ea:"High",us:"Medium",ad:"Minor",cx:"Add Thai legal context on disability and reasonable accommodation",la:"English",dd:"Limited",de:"Prevention",cl:"Adapt",rl:"1.1.2",ga:"Limited sector-specific guidance",ge:"Maternity; Gender-responsive adjustments",ic:"Disability; Chronic health; Religious practice; Age",cs:"Implicit",ac:"Open",li:"Open",ay:"Step-by-step guidance; practical examples; employment cycle approach",nt:"Covers reasonable accommodation throughout the employment cycle."},
+{id:"FPRW-013",t:"ILO Helpdesk for Business: Q&As and Tools on FPRW Themes",tp:"Guideline",y:2024,src:"ILO MULTI / Helpdesk",lk:"https://www.ilo.org/resource/other/ilo-helpdesk-tools-and-resources-business-labour-dimension-human-rights-due",fp:"All FPRW",lr:"Social dialogue; Grievance handling; Collective bargaining",gi:"Partial",oh:"Partial",au:"Employers; EBMOs; HR; Compliance",ea:"High",us:"High",ad:"None",cx:"Universal guidance; Thai examples could be added",la:"English",dd:"Strong",de:"Risk identification; Prevention; Mitigation; Remediation; Monitoring",cl:"Reuse",rl:"Both",ga:"Q&A format limits depth; not sector-specific",ge:"Partial across themes",ic:"Migrant workers; Disability; Vulnerable groups",cs:"Explicit",ac:"Open",li:"Open",ay:"Q&A format; web-based; searchable by theme",nt:"Centralized ILO business resource covering all FPRW themes."},
+{id:"FPRW-014",t:"Training Toolkit on Establishing Fair Recruitment Processes",tp:"Training Module",y:2019,src:"ILO MIGRANT / ITCILO",lk:"https://www.itcilo.org/courses/training-toolkit-establishing-fair-recruitment-processes",fp:"Forced Labour; Non-discrimination",lr:"N/A",gi:"Partial",oh:"Limited",au:"Policy makers; EBMOs; Workers' orgs; Employment agencies",ea:"Medium",us:"Medium",ad:"Minor",cx:"Relevant for Thai rubber sector's migrant workforce",la:"English; French; Spanish",dd:"Strong",de:"Risk identification; Prevention; Mitigation; Monitoring",cl:"Adapt",rl:"1.1.2",ga:"Not enterprise-specific in delivery; more policy-oriented",ge:"Gender equality in recruitment principles",ic:"Migrant workers; Recruitment fee protections",cs:"Explicit",ac:"Open (eCampus)",li:"Open",ay:"Self-paced e-learning; PPTs; videos; exercises",nt:"Under ILO Fair Recruitment Initiative. Highly relevant for Thai rubber sector."},
+{id:"FPRW-015",t:"A Checklist and Guidance for Assessing Compliance: Combating Forced Labour",tp:"Toolkit / Manual",y:2015,src:"ILO DECLARATION",lk:"https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@ed_norm/@declaration/documents/instructionalmaterial/wcms_099626.pdf",fp:"Forced Labour; Child Labour",lr:"Grievance handling",gi:"Partial",oh:"Limited",au:"Auditors; Employers; Compliance officers",ea:"High",us:"Medium",ad:"Minor",cx:"Add Thai forced labour indicators; rubber sector assessment points",la:"English",dd:"Strong",de:"Risk identification; Monitoring",cl:"Adapt",rl:"1.1.2",ga:"Audit/compliance focus; limited remediation guidance",ge:"Partial – women's vulnerability noted",ic:"Migrant workers; Children",cs:"Explicit",ac:"Open",li:"Open",ay:"Checklist format; structured compliance assessment",nt:"Practical audit checklist for forced labour compliance. Complements FPRW-002."},
+{id:"FPRW-016",t:"Improving OSH for Young Workers: A Self-Training Package (Module 3)",tp:"Training Module",y:2019,src:"ILO LAB/ADMIN",lk:"https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@ed_dialogue/@lab_admin/documents/publication/wcms_724879.pdf",fp:"Child Labour; OSH",lr:"Workplace cooperation",gi:"Partial",oh:"Strong",au:"Employers; Supervisors; Workers; SMEs",ea:"High",us:"High",ad:"Minor",cx:"Add Thai legal age thresholds; rubber sector hazards for young workers",la:"English",dd:"Partial",de:"Risk identification; Prevention; Monitoring",cl:"Adapt",rl:"1.1.2",ga:"OSH-focused; limited broader FPRW integration",ge:"Partial",ic:"Young workers; Adolescents",cs:"Implicit",ac:"Open",li:"Open",ay:"Self-study format; glossary; timed activities; summaries",nt:"Links child labour prevention with OSH at enterprise level."},
+{id:"FPRW-017",t:"Tools for Prevention and Management of Labour Disputes (ITCILO Course)",tp:"Training Module",y:2024,src:"ITCILO",lk:"https://www.itcilo.org/courses/tools-prevention-and-management-labour-disputes-workplace",fp:"FOA/CB",lr:"Social dialogue; Grievance handling; Dispute resolution",gi:"Partial",oh:"Limited",au:"Government; Employers; Workers; HR; IR practitioners",ea:"High",us:"Medium",ad:"Substantial",cx:"Online course format; content adaptable but needs restructuring",la:"English",dd:"Limited",de:"Prevention",cl:"Adapt",rl:"Both",ga:"Course format not directly usable as toolkit module",ge:"Gender promotion policy noted",ic:"Limited",cs:"Implicit",ac:"Open (ITCILO registration)",li:"Restricted (ITCILO)",ay:"Online; 3 weeks; 35 hours; interactive",nt:"Uses Industrial Relations Global Toolkit methodology."},
+{id:"FPRW-018",t:"ILO General Principles and Operational Guidelines for Fair Recruitment",tp:"Guideline",y:2019,src:"ILO MIGRANT",lk:"https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@ed_protect/@protrav/@migrant/documents/publication/wcms_703485.pdf",fp:"Forced Labour; Non-discrimination",lr:"Social dialogue",gi:"Partial",oh:"Limited",au:"Governments; Employers; Workers; Employment agencies",ea:"Medium",us:"Low",ad:"Substantial",cx:"Policy-level principles; need enterprise-level translation",la:"English; French; Spanish",dd:"Partial",de:"Prevention; Monitoring",cl:"Reference only",rl:"1.1.2",ga:"Principles-based; no enterprise-level implementation tools",ge:"Gender equality in recruitment principles",ic:"Migrant workers",cs:"Explicit",ac:"Open",li:"Open",ay:"Policy document; concise and well-structured",nt:"Cornerstone ILO framework on fair recruitment."},
+{id:"FPRW-019",t:"Eliminating Violence and Harassment in the World of Work: C190 & R206 Guide",tp:"Guideline",y:2021,src:"ILO GOVERNANCE",lk:"https://www.ilo.org/publications/violence-and-harassment-world-work-guide-convention-no-190-and",fp:"OSH; Non-discrimination",lr:"Social dialogue; Grievance handling",gi:"Strong",oh:"Strong",au:"Governments; Employers; Workers; Legal practitioners",ea:"Medium",us:"Low",ad:"Substantial",cx:"Legal/policy guide; enterprise tools need extraction",la:"English; French; Spanish",dd:"Partial",de:"Risk identification; Prevention; Mitigation",cl:"Reference only",rl:"1.1.2",ga:"Legal focus; limited practical workplace tools for SMEs",ge:"Gender-based violence; Sexual harassment; Intersectionality",ic:"Workers in vulnerable situations; Migrants",cs:"Explicit",ac:"Open",li:"Open",ay:"Web guide; chapter-based; country examples",nt:"Comprehensive C190 implementation guide."},
+{id:"FPRW-020",t:"Towards Pay Equity: A Comprehensive Response to the Gender Pay Gap",tp:"Guideline",y:2026,src:"ILO WORKQUALITY",lk:"https://www.ilo.org/publications/towards-pay-equity-comprehensive-response-gender-pay-gap",fp:"Non-discrimination",lr:"Social dialogue; Collective bargaining",gi:"Strong",oh:"Limited",au:"Governments; EBMOs; Workers' organizations",ea:"Low",us:"Low",ad:"Substantial",cx:"Policy-level guide; needs substantial translation for enterprise use",la:"English",dd:"Limited",de:"N/A",cl:"Reference only",rl:"1.1.2",ga:"Policy-oriented; no enterprise-level implementation tools",ge:"Equal pay; Pay transparency; Care policies; Wage policies",ic:"Limited",cs:"Implicit",ac:"Open",li:"Open",ay:"Theory of change model; data analysis; country snapshots",nt:"Most current ILO guide on gender pay gap. Published March 2026."},
+{id:"FPRW-021",t:"ITCILO Essentials in Occupational Safety and Health (EOSH) – 29-Module Training Programme",tp:"Training Module",y:"Ongoing",src:"ITCILO / ILO ACT/EMP",lk:"https://www.itcilo.org/courses/training-programme-essentials-occupational-safety-and-health-eosh",fp:"OSH",lr:"Workplace cooperation; Social dialogue",gi:"Partial",oh:"Strong",au:"EBMOs; Employers; HR; OSH personnel; Supervisors",ea:"High",us:"High",ad:"Minor",cx:"Add Thai regulatory context and rubber sector hazard examples",la:"English",dd:"Partial",de:"Risk identification; Prevention; Monitoring",cl:"Adapt",rl:"Both",ga:"Limited integration with other FPRW dimensions; not sector-specific",ge:"Includes harassment/violence module (Module 26)",ic:"Includes young workers module (Module 28)",cs:"Implicit",ac:"Open (ITCILO eCampus)",li:"Restricted (ITCILO)",ay:"29 modular topics; e-learning; self-paced",nt:"Comprehensive OSH training. Modules 26 (harassment) and 28 (young workers) directly relevant to FPRW."},
+{id:"FPRW-022",t:"WIND – Work Improvement in Neighbourhood Development (Agriculture)",tp:"Training Module",y:2020,src:"ILO SAFEWORK",lk:"https://www.ilo.org/resource/training-material/participatory-action-oriented-training-paot",fp:"OSH",lr:"Workplace cooperation",gi:"Partial",oh:"Strong",au:"Employers; Workers; SMEs; Agricultural enterprises; Trainers",ea:"High",us:"High",ad:"Minor",cx:"Agriculture-specific – directly applicable to Thai rubber sector",la:"English; Multiple",dd:"Limited",de:"Risk identification; Prevention",cl:"Adapt",rl:"Both",ga:"Limited FPRW integration beyond OSH",ge:"Partial – includes women farmers",ic:"Smallholders; Rural workers",cs:"Implicit",ac:"Open",li:"Open",ay:"Highly participatory; photo-based; action checklists for agriculture",nt:"Agriculture-specific PAOT variant. MOST DIRECTLY RELEVANT to Thai rubber sector. Priority for adaptation."},
+{id:"FPRW-023",t:"5-Step Guide for Employers, Workers and Their Representatives on Conducting Workplace Risk Assessments",tp:"Guideline",y:2013,src:"ILO SAFEWORK",lk:"https://www.ilo.org/publications/5-step-guide-employers-workers-and-their-representatives-conducting",fp:"OSH",lr:"Workplace cooperation",gi:"Limited",oh:"Strong",au:"Employers; Workers; Worker representatives; SMEs",ea:"High",us:"High",ad:"None",cx:"Concise and accessible; add rubber sector hazard examples",la:"English; French; Spanish; Arabic; Vietnamese; Bosnian; Georgian",dd:"Partial",de:"Risk identification; Prevention",cl:"Reuse",rl:"Both",ga:"Very concise; no psychosocial risk coverage",ge:"Limited",ic:"Limited",cs:"Implicit",ac:"Open",li:"Open",ay:"Simple 5-step format; plain language; risk assessment template",nt:"Concise companion to FPRW-011. Five clear steps. Highly accessible."},
+{id:"FPRW-024",t:"SOLVE Training Package: Integrating Health Promotion into Workplace OSH Policies",tp:"Training Module",y:2012,src:"ILO SAFEWORK",lk:"https://www.ilo.org/resource/training-material/solve-training-package-integrating-health-promotion-workplace-osh-policies",fp:"OSH; Non-discrimination",lr:"Social dialogue; Workplace cooperation",gi:"Strong",oh:"Strong",au:"Employers; HR; OSH personnel; Workers; Trainers",ea:"High",us:"Medium",ad:"Minor",cx:"Add Thai context on psychosocial risks in rubber sector",la:"English",dd:"Partial",de:"Risk identification; Prevention",cl:"Adapt",rl:"Both",ga:"Dated (2012); could reflect C190 and post-COVID developments",ge:"Gender-sensitive approach to psychosocial risks; violence; HIV/AIDS",ic:"Workers facing stress and psychosocial risks",cs:"Implicit",ac:"Open",li:"Open",ay:"Interactive training; case studies; policy templates; trainer's guide",nt:"Covers psychosocial risks, stress, violence, substance abuse, HIV/AIDS. Bridges OSH and non-discrimination."},
+{id:"FPRW-025",t:"Safe and Healthy Working Environments Free from Violence and Harassment",tp:"Guideline",y:2020,src:"ILO SAFEWORK / GOVERNANCE",lk:"https://www.ilo.org/publications/safe-and-healthy-working-environments-free-violence-and-harassment",fp:"OSH; Non-discrimination",lr:"Social dialogue; Grievance handling",gi:"Strong",oh:"Strong",au:"Governments; Employers; Workers; OSH practitioners",ea:"Medium",us:"Medium",ad:"Minor",cx:"Bridges OSH management with C190; add Thai examples",la:"English",dd:"Partial",de:"Risk identification; Prevention; Mitigation",cl:"Adapt",rl:"Both",ga:"More policy-oriented than enterprise-practical",ge:"Gender-based violence; Psychosocial risks; Intersectional approach",ic:"Migrant workers; Workers in vulnerable situations",cs:"Explicit",ac:"Open",li:"Open",ay:"Policy-practice bridge document; integrates OSH and C190",nt:"Links OSH management with violence/harassment prevention under C190."},
+{id:"FPRW-026",t:"OSH in Global Value Chains: Starter Kit",tp:"Toolkit / Manual",y:2018,src:"ILO VZF / SAFEWORK",lk:"https://www.ilo.org/publications/occupational-safety-and-health-global-value-chains-starterkit",fp:"OSH",lr:"Social dialogue; Workplace cooperation",gi:"Partial",oh:"Strong",au:"Employers; EBMOs; Buyers; Supply chain managers",ea:"High",us:"Medium",ad:"Minor",cx:"Supply chain OSH framework for rubber value chain",la:"English",dd:"Strong",de:"Risk identification; Prevention; Mitigation; Monitoring",cl:"Adapt",rl:"Both",ga:"Not FPRW-integrated beyond OSH; generic supply chain focus",ge:"Partial – gender in supply chain OSH",ic:"Supply chain workers; Vulnerable groups in GVCs",cs:"Explicit",ac:"Open",li:"Open",ay:"Starter kit format; modular; practical tools and checklists",nt:"Vision Zero Fund resource. Directly relevant to rubber sector due diligence."},
+{id:"FPRW-027",t:"Supporting Companies' OSH Performance: A Guide for EBMOs on OSH Advocacy and Services",tp:"Guideline",y:2019,src:"ILO ACT/EMP",lk:"https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_dialogue/%40act_emp/documents/publication/wcms_741660.pdf",fp:"OSH",lr:"Social dialogue",gi:"Limited",oh:"Strong",au:"EBMOs; Employer organizations",ea:"High",us:"Medium",ad:"Minor",cx:"Framework for Thai EBMOs to deliver OSH services",la:"English",dd:"Partial",de:"Risk identification; Prevention; Monitoring",cl:"Adapt",rl:"1.2.4",ga:"EBMO-focused; limited direct enterprise-level tools",ge:"Limited",ic:"Limited",cs:"Implicit",ac:"Open",li:"Open",ay:"Practical guide with case studies; service delivery models",nt:"Designed for EBMOs to develop OSH advisory services. Directly relevant to Activity 1.2.4."},
+{id:"FPRW-028",t:"MNE Declaration: A Self-Assessment Tool for Enterprises",tp:"Toolkit / Manual",y:2022,src:"ILO MULTI / IOE",lk:"https://www.ilo.org/publications/self-assessment-tool-enterprises-based-tripartite-declaration-principles",fp:"All FPRW",lr:"Social dialogue; Collective bargaining; Grievance handling",gi:"Strong",oh:"Strong",au:"Employers; EBMOs; HR; Compliance; Management",ea:"High",us:"Medium",ad:"Minor",cx:"Universal self-assessment; add Thai legal references; simplify for SMEs",la:"English",dd:"Strong",de:"Risk identification; Prevention; Mitigation; Monitoring",cl:"Adapt",rl:"Both",ga:"Comprehensive but lengthy; may need simplification for SMEs",ge:"Equal pay; Non-discrimination; Gender equality in employment",ic:"Migrant workers; Workers with disabilities; Vulnerable groups",cs:"Explicit",ac:"Open",li:"Open",ay:"Self-assessment questionnaire; benchmarking format",nt:"One of few tools integrating all five FPRW dimensions at enterprise level."},
+{id:"FPRW-029",t:"Promoting Responsible Business Conduct: Training of Trainers (ITCILO/ACT/EMP)",tp:"Training Module",y:2026,src:"ITCILO / ILO ACT/EMP",lk:"https://www.itcilo.org/courses",fp:"All FPRW",lr:"Social dialogue; Collective bargaining",gi:"Partial",oh:"Partial",au:"EBMOs; Trainers; Consultants; Companies",ea:"High",us:"Medium",ad:"Substantial",cx:"Bangkok face-to-face May 2026 – direct project synergy",la:"English",dd:"Strong",de:"Risk identification; Prevention; Mitigation; Remediation; Monitoring",cl:"Adapt",rl:"Both",ga:"ToT format requires downstream adaptation; content evolving",ge:"Discrimination module; gender dimensions across HRDD",ic:"Migrant workers (fair recruitment); Vulnerable workers",cs:"Explicit",ac:"Open (ITCILO registration)",li:"Restricted (ITCILO)",ay:"9-week blended (70h); online + face-to-face; eCampus",nt:"Active programme with direct Thailand project synergy (Bangkok May 2026). Covers all FPRW via HRDD."},
+{id:"FPRW-030",t:"ITCILO HRDD Training for Sectoral EBMOs (EU-funded, planned Q4 2026)",tp:"Training Module",y:2026,src:"ITCILO / ILO ACT/EMP",lk:"",fp:"All FPRW",lr:"Social dialogue",gi:"Partial",oh:"Partial",au:"Sectoral EBMOs; Industry associations",ea:"High",us:"Medium",ad:"Substantial",cx:"Planned Q4 2026. Active coordination opportunity",la:"English",dd:"Strong",de:"Risk identification; Prevention; Mitigation; Remediation; Monitoring",cl:"Reference only",rl:"Both",ga:"Not yet delivered – content being shaped",ge:"ESG/HRDD frameworks include gender dimensions",ic:"Supply chain workers; Vulnerable groups",cs:"Explicit",ac:"TBC (under development)",li:"TBC (EU-funded)",ay:"Blended learning; advisory support tools planned",nt:"Upcoming. Explicit invitation for project collaboration. Relevant to Activity 1.2.4."}
+];
+
+var fC={"FOA/CB":"#3b82f6","Forced Labour":"#ef4444","Child Labour":"#f59e0b","Non-discrimination":"#8b5cf6","OSH":"#10b981","All FPRW":"#6366f1"};
+var tC={"Toolkit / Manual":"#7c3aed","Guideline":"#2563eb","Training Module":"#059669"};
+var flds=[["FPRW Dimension(s)","fp"],["Labour Relations Focus","lr"],["Gender & Inclusion Coverage","gi"],["OSH Coverage","oh"],["Target Audience","au"],["Enterprise Applicability","ea"],["Usability for SMEs/Workers","us"],["Adaptation Required","ad"],["Contextualisation Needs","cx"],["Language Availability","la"],["Due Diligence Coverage","dd"],["DD Elements Covered","de"],["Resource Use Classification","cl"],["Relevance to Activity","rl"],["Gender Equality Aspects","ge"],["Inclusion Aspects","ic"],["CSR/DD Alignment","cs"],["Access Conditions","ac"],["Licensing","li"],["Accessibility","ay"],["Identified Gaps","ga"]];
+
+var ff="All",tf="All",sel=null;
+
+function bc(t){for(var k in fC)if(t.indexOf(k.substring(0,5))>=0)return fC[k];return"#9ca3af";}
+
+function render(){
+var fil=D.filter(function(r){
+  var a=ff==="All"||r.fp.indexOf(ff)>=0;
+  var b=tf==="All"||r.tp===tf;
+  return a&&b;
+});
+var st=D.length,stk=0,sgl=0,str=0;
+for(var i=0;i<D.length;i++){if(D[i].tp==="Toolkit / Manual")stk++;if(D[i].tp==="Guideline")sgl++;if(D[i].tp==="Training Module")str++;}
+var cfoa=0,cfl=0,ccl=0,cnd=0,cosh=0,call=0;
+for(var i=0;i<D.length;i++){var f=D[i].fp;if(f.indexOf("FOA")>=0)cfoa++;if(f.indexOf("Forced")>=0)cfl++;if(f.indexOf("Child")>=0)ccl++;if(f.indexOf("Non-disc")>=0||f.indexOf("discrimin")>=0)cnd++;if(f.indexOf("OSH")>=0)cosh++;if(f.indexOf("All FPRW")>=0)call++;}
+
+var h='<h1>FPRW Stocktaking Inventory Matrix</h1>';
+h+='<p class="sub">Completed & Validated | '+st+' Resources Identified | April 2026 ';
+h+='<button class="pb" onclick="window.print()">🖨 Print / Save PDF</button></p>';
+
+h+='<div class="sr">';
+var cards=[{l:"Total",v:st,c:"#1e3a5f"},{l:"Toolkit / Manual",v:stk,c:"#7c3aed"},{l:"Guideline",v:sgl,c:"#2563eb"},{l:"Training Module",v:str,c:"#059669"}];
+for(var i=0;i<cards.length;i++)h+='<div class="sc" style="background:'+cards[i].c+'"><div class="n">'+cards[i].v+'</div><div class="l">'+cards[i].l+'</div></div>';
+h+='</div>';
+
+h+='<div class="fr">';
+var chips=[{l:"FOA/CB",v:cfoa,c:"#3b82f6"},{l:"Forced Labour",v:cfl,c:"#ef4444"},{l:"Child Labour",v:ccl,c:"#f59e0b"},{l:"Non-discrim.",v:cnd,c:"#8b5cf6"},{l:"OSH",v:cosh,c:"#10b981"},{l:"All FPRW",v:call,c:"#6366f1"}];
+for(var i=0;i<chips.length;i++)h+='<div class="fc" style="border-color:'+chips[i].c+'"><div class="n" style="color:'+chips[i].c+'">'+chips[i].v+'</div><div class="l">'+chips[i].l+'</div></div>';
+h+='</div>';
+
+h+='<div class="fl">';
+h+='<label>FPRW:</label><select onchange="ff=this.value;render()">';
+var fo=["All","FOA","Forced","Child","Non-disc","OSH","All FPRW"];
+var fl2=["All","FOA/CB","Forced Labour","Child Labour","Non-discrimination","OSH","All FPRW (integrated)"];
+for(var i=0;i<fo.length;i++)h+='<option value="'+fo[i]+'"'+(ff===fo[i]?' selected':'')+'>'+fl2[i]+'</option>';
+h+='</select>';
+h+='<label>Type:</label><select onchange="tf=this.value;render()">';
+h+='<option value="All"'+(tf==="All"?' selected':'')+'>All</option>';
+h+='<option value="Toolkit / Manual"'+(tf==="Toolkit / Manual"?' selected':'')+'>Toolkit / Manual</option>';
+h+='<option value="Guideline"'+(tf==="Guideline"?' selected':'')+'>Guideline</option>';
+h+='<option value="Training Module"'+(tf==="Training Module"?' selected':'')+'>Training Module</option>';
+h+='</select>';
+h+='<span class="cnt">'+fil.length+' of '+st+' shown</span></div>';
+
+h+='<div class="tw"><table><thead><tr><th>ID</th><th>Title</th><th>Type</th><th>Year</th><th>FPRW</th><th>Ent. App.</th></tr></thead><tbody>';
+for(var i=0;i<fil.length;i++){
+  var r=fil[i];
+  var bgs=r.fp.split(";");
+  var badges="";
+  for(var j=0;j<bgs.length;j++){var tt=bgs[j].replace(/^\s+|\s+$/g,"");badges+='<span class="b" style="background:'+bc(tt)+'">'+(tt.length>18?tt.substring(0,16)+"…":tt)+'</span>';}
+  h+='<tr onclick="sel=\''+r.id+'\';render()" style="background:'+(i%2===0?"#fff":"#f9fafb")+'">';
+  h+='<td style="font-weight:600;color:#1e3a5f">'+r.id+'</td>';
+  h+='<td style="max-width:280px">'+r.t+'</td>';
+  h+='<td><span class="cb" style="background:'+(tC[r.tp]||"#999")+'">'+r.tp+'</span></td>';
+  h+='<td>'+r.y+'</td>';
+  h+='<td>'+badges+'</td>';
+  h+='<td>'+r.ea+'</td>';
+  h+='</tr>';
+}
+h+='</tbody></table></div>';
+
+h+='<div class="mn"><strong>Methodology Note:</strong> This inventory follows the Methodological Reference Note for the FPRW Workplace Labour Relations Improvement Toolkit stocktaking. Click any row for the full assessment record.<br><br>';
+h+='<strong>⚠ ITCILO Access Note:</strong> Resources hosted on ITCILO (FPRW-001, -014, -017, -021, -029) require free registration on <a href="https://ecampus.itcilo.org/" target="_blank" onclick="event.stopPropagation()">ITCILO eCampus</a> to access full training content.</div>';
+
+if(sel){
+  var r=null;
+  for(var i=0;i<D.length;i++)if(D[i].id===sel){r=D[i];break;}
+  if(r){
+    h+='<div class="ov" onclick="if(event.target===this){sel=null;render()}">';
+    h+='<div class="dc">';
+    h+='<button class="xb" onclick="sel=null;render()">✕ Close</button>';
+    h+='<div class="tb">';
+    h+='<span class="b" style="background:#1e3a5f;font-size:12px;padding:3px 10px">'+r.id+'</span>';
+    h+='<span class="cb" style="background:'+(tC[r.tp]||"#999")+'">'+r.tp+'</span>';
+    h+='<span style="font-size:12px;color:#6b7280">'+r.y+'</span>';
+    h+='</div>';
+    h+='<h2>'+r.t+'</h2>';
+    h+='<p class="s">'+r.src+'</p>';
+    for(var i=0;i<flds.length;i++){
+      h+='<div class="dr"><span class="dl">'+flds[i][0]+'</span><span class="dv">'+r[flds[i][1]]+'</span></div>';
+    }
+    h+='<div class="rb"><strong>Reviewer Notes:</strong> '+r.nt+'</div>';
+    if(r.lk)h+='<a class="lo" href="#" onclick="event.preventDefault();event.stopPropagation();window.open(\''+r.lk+'\',\'_blank\')">View source →</a>';
+    h+='</div></div>';
+  }
+}
+document.getElementById("app").innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
